@@ -1,0 +1,24 @@
+services:
+  # One-shot indexer: run before bringing up the api the first time, or
+  # whenever you want to refresh the data.
+  #   docker compose run --rm indexer
+  indexer:
+    build: .
+    image: kpn-genai-agent:latest
+    env_file: .env
+    volumes:
+      - ./chroma_db:/app/chroma_db
+      - ./data:/app/data
+    command: ["python", "-m", "scripts.build_indexes"]
+
+  # Long-running API. Shares the chroma volume with the indexer.
+  api:
+    build: .
+    image: kpn-genai-agent:latest
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./chroma_db:/app/chroma_db
+      - ./data:/app/data
+    restart: unless-stopped
