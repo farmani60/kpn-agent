@@ -146,6 +146,27 @@ the Azure embedding model runs on "Provisioned Throughput" where the limit probl
 goes away — but local embeddings stay a real option. Switching back is one line of
 code (I left the Azure version in the file, commented out).
 
+### What is LangChain/LangGraph, and why we used it
+**LangChain** is a library that gives you ready-made building blocks for AI
+apps — connecting to LLMs, wrapping tools, chunking text, talking to vector
+databases — so you don't write that plumbing yourself. **LangGraph** is its
+sister library, built for agents: it gives you the ReAct loop, memory
+(checkpointing), and message handling out of the box.
+
+**Why I used it:** with 90 minutes, writing the tool-calling loop, retry logic,
+and message format by hand would burn most of the time budget on plumbing
+instead of the KPN-specific logic. `create_react_agent` gave that for free.
+
+**Other options I considered:**
+- **Raw OpenAI/Azure SDK + my own loop** — full control, but I'd hand-write the
+  tool-calling loop, retries, and memory. Too slow for 90 minutes.
+- **LlamaIndex** — strong for pure RAG, but less mature for multi-tool agents.
+- **Semantic Kernel** (Microsoft) — fits Azure well, but smaller community/
+  fewer examples than LangChain for agent patterns.
+
+LangChain/LangGraph won on speed-to-build and being the most common pattern
+interviewers expect to see.
+
 ### Why one AI agent (ReAct), not a team of agents
 For only 2–4 tools, one agent is simpler and easier to fix. A team of agents (with
 a manager) is only worth the extra complexity at around 10+ tools, or when tools
@@ -227,6 +248,13 @@ no extra work.
   A common free re-ranker model is `cross-encoder/ms-marco-MiniLM-L-6-v2`
   (runs locally, no API needed). In Azure, this step can run inside
   Azure AI Search as a built-in semantic ranker.
+
+- **What is a guardrail?** A guardrail is a check that runs *before* or *after*
+  the LLM call to block bad input or bad output — like a fence on a mountain
+  road. Example: block a question asking for someone's SSN, or block an answer
+  that leaks a password. **How to add one later:** wrap the `ask()` call in
+  `agent.py` with a check (e.g. call Presidio/Content Safety first), and only
+  call the agent if the check passes — a few lines of code, no architecture change.
 
 - **Safety layer:** Nothing stops a user from asking the agent to reveal personal
   data or sending a harmful prompt. A safety layer has two parts: (1) **Presidio**

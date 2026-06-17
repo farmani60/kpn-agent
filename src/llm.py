@@ -12,6 +12,10 @@ from langchain_openai import AzureChatOpenAI
 
 from src.config import settings
 
+# Normally, every time you call a function, it runs from scratch. @lru_cache remembers 
+# what you got back last time and returns that instantly the next time you call it with
+# the same arguments — skipping the work entirely.
+
 
 @lru_cache(maxsize=1)
 def get_chat_llm(temperature: float = 0.0) -> AzureChatOpenAI:
