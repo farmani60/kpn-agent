@@ -513,6 +513,10 @@ Learn these rows. Each one is: **decision → why → what I gave up → when I'
 
 | Decision | Why | Gave up | Would change when |
 |---|---|---|---|
+| FastAPI for the API | Auto docs, input validation, fast to build | No built-in auth or rate limiting | Add Azure APIM in front for production |
+
+> FastAPI gives you a free interactive docs page (`/docs`), automatic input validation (Pydantic), and is very fast to build with. The trade-off: it has no built-in authentication or rate limiting — anyone who can reach the port can call `/ask`. In production, Azure API Management (APIM) sits in front and handles auth, rate limits, and throttling.
+
 | 2 tools, not 4 | Most value for the time | Less variety | Pattern proven, adding more is easy |
 | Used CLA + News | CLA loads fastest; News is realistic messy data | Skipped products + report | They're in the plan |
 | One AI agent | Simple, easy to fix, fine for few tools | Slightly slower than plain search | ~10+ tools → team of agents |
@@ -522,6 +526,7 @@ Learn these rows. Each one is: **decision → why → what I gave up → when I'
 | Temperature 0 | Same answer every time | No creativity (don't want it) | Keep it |
 | Memory inside app | Simplest correct option | Breaks across copies | Many copies → Cosmos DB |
 | Safety in prompt only | No time for full layer | No hard protection | Before real users |
+| No personal data handled | Only public data used | Can't answer personal questions | Add Presidio + Private Endpoints |
 | Azure design on paper | Can't build cloud in 90 min | Not built | It's the plan |
 
 ### C2. The "how I spent my 90 minutes" story (they WILL ask)
