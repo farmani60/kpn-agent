@@ -467,7 +467,23 @@ If asked how you avoid endless loops: "There's a step limit."
 > checking it against some human grades, and also using plain math checks that need
 > no AI at all. AI grading helps you scale — it doesn't replace humans."
 
-### B14. "What would you do next with more time?"
+### B14. "How do you handle privacy / GDPR in this system?"
+
+KPN is a Dutch company — GDPR is a real concern. Simple answer:
+
+> "Right now the app only uses *public* KPN data — news pages and a public PDF —
+> so there's no personal data in the system at all. That was a deliberate choice.
+> For a production version where users ask questions about their own contract or
+> account, I'd add three things: (1) **Presidio** to scan and anonymize any
+> personal data before it reaches the LLM, (2) **Private Endpoints** so data
+> never travels over the public internet, and (3) **Azure Key Vault** so API keys
+> are never stored in files. The design is already in my architecture doc."
+
+If they push on GDPR specifically:
+> "The key GDPR principle here is data minimization — only send the LLM what it
+> needs to answer the question, nothing more. Presidio enforces that automatically."
+
+### B15. "What would you do next with more time?"
 
 > "In order: move search to Azure AI Search with hybrid search, add a re-ranker,
 > add the safety layer, wire automatic testing into every change, add full
